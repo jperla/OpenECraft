@@ -99,9 +99,9 @@ Im Auswahlmodus eine Leitung mit Strg ziehen, um sie zwischen ihren festen Endpu
 
 *Plugins › KI-Assistent* (Strg+Alt+I) öffnet neben der Seite einen Chat mit einem
 KI-Modell Ihrer Wahl. In *Einstellungen › KI-Assistent* verbinden Sie Dienste mit Ihrem
-eigenen Schlüssel: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, ein
-Modell auf diesem Computer (Ollama, LM Studio) oder einen anderen Dienst mit der
-OpenAI-Schnittstelle; *Modelle laden* listet ihre Modelle auf. Schlüssel liegen in der
+eigenen Schlüssel: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter,
+TrustedRouter, ein Modell auf diesem Computer (Ollama, LM Studio) oder einen anderen
+Dienst mit der OpenAI-Schnittstelle; *Modelle laden* listet ihre Modelle auf. Schlüssel liegen in der
 Anmeldeinformationsverwaltung von Windows, anderswo bis der Editor schließt; nie in den
 Einstellungen oder im Projekt.
 

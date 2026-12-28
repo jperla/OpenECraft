@@ -1,6 +1,6 @@
 //! Chat completions as OpenAI defines them, spoken by OpenAI, Gemini, Mistral,
-//! OpenRouter, Ollama, LM Studio and most other services: the body of a request and
-//! the answer as it streams in.
+//! OpenRouter, TrustedRouter, Ollama, LM Studio and most other services: the body of a
+//! request and the answer as it streams in.
 
 use crate::chat::{Block, Message, Reply, Role, Stop};
 use crate::provider::Request;

@@ -740,7 +740,7 @@ impl App {
                     let id = self.assistant.settings.add(kind);
                     if kind.program().is_some() {
                         self.assistant.check_program(&ctx, &id);
-                    } else if kind.local() {
+                    } else if kind.local() || kind.public_models() {
                         self.assistant.load_models(&ctx, &id);
                     }
                     ui.close();

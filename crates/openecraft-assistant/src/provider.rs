@@ -16,6 +16,7 @@ pub enum Kind {
     Gemini,
     Mistral,
     OpenRouter,
+    TrustedRouter,
     Ollama,
     LmStudio,
     /// Any service with chat completions as OpenAI defines them.
@@ -29,7 +30,7 @@ pub enum Kind {
 }
 
 impl Kind {
-    pub const ALL: [Kind; 11] = [
+    pub const ALL: [Kind; 12] = [
         Kind::ClaudeCode,
         Kind::Codex,
         Kind::GeminiCli,
@@ -38,6 +39,7 @@ impl Kind {
         Kind::Gemini,
         Kind::Mistral,
         Kind::OpenRouter,
+        Kind::TrustedRouter,
         Kind::Ollama,
         Kind::LmStudio,
         Kind::Custom,
@@ -51,6 +53,7 @@ impl Kind {
             Kind::Gemini => "Google Gemini",
             Kind::Mistral => "Mistral AI",
             Kind::OpenRouter => "OpenRouter",
+            Kind::TrustedRouter => "TrustedRouter",
             Kind::Ollama => tr_const!("Ollama (on this computer)"),
             Kind::LmStudio => tr_const!("LM Studio (on this computer)"),
             Kind::Custom => tr_const!("Other service (OpenAI compatible)"),
@@ -74,6 +77,7 @@ impl Kind {
             Kind::Gemini => "https://generativelanguage.googleapis.com/v1beta/openai",
             Kind::Mistral => "https://api.mistral.ai/v1",
             Kind::OpenRouter => "https://openrouter.ai/api/v1",
+            Kind::TrustedRouter => "https://api.trustedrouter.com/v1",
             Kind::Ollama => "http://localhost:11434/v1",
             Kind::LmStudio => "http://localhost:1234/v1",
             Kind::Custom | Kind::ClaudeCode | Kind::Codex | Kind::GeminiCli => "",
@@ -91,6 +95,11 @@ impl Kind {
     /// The service runs on this computer and needs no key.
     pub fn local(self) -> bool {
         matches!(self, Kind::Ollama | Kind::LmStudio) || self.program().is_some()
+    }
+
+    /// The service lists its models to everyone; the key is not sent for the list.
+    pub fn public_models(self) -> bool {
+        self == Kind::TrustedRouter
     }
 
     /// The agent program of a subscription that runs the requests ([`crate::program`]):
@@ -160,7 +169,9 @@ impl Provider {
 
     /// The request for the list of models.
     pub fn models_request(&self, key: &str) -> HttpRequest {
-        HttpRequest { method: Method::Get, url: self.endpoint("models"), headers: headers(self.kind.wire(), key, false), body: Vec::new() }
+        // The public list names models of images, speech and video too.
+        let (path, key) = if self.kind.public_models() { ("models?output_modalities=text&view=compact", "") } else { ("models", key) };
+        HttpRequest { method: Method::Get, url: self.endpoint(path), headers: headers(self.kind.wire(), key, false), body: Vec::new() }
     }
 
     /// The model names of an answer to [`Provider::models_request`].

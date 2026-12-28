@@ -99,8 +99,8 @@ En el modo de selección, arrastre un conductor con Ctrl para curvarlo entre sus
 
 *Plugins › Asistente de IA* (Ctrl+Alt+I) abre junto a la página un chat con un modelo de
 IA de su elección. En *Ajustes › Asistente de IA* conecta servicios con su propia clave:
-Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, un modelo en este equipo
-(Ollama, LM Studio) o cualquier otro servicio con la interfaz de OpenAI; *Cargar modelos*
+Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, TrustedRouter, un modelo
+en este equipo (Ollama, LM Studio) o cualquier otro servicio con la interfaz de OpenAI; *Cargar modelos*
 lista sus modelos. Las claves se guardan en el almacén de credenciales de Windows, en
 otros sistemas hasta que se cierra el editor; nunca en los ajustes ni en el proyecto.
 

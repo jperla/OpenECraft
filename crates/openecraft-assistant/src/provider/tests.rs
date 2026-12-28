@@ -44,6 +44,21 @@ fn requests_carry_the_key_in_the_header_of_their_format() {
 }
 
 #[test]
+fn a_public_list_of_models_is_asked_for_without_the_key() {
+    let mut p = Provider::new(Kind::TrustedRouter, "t");
+    let r = p.models_request("sk-1");
+    assert_eq!((r.method, r.url.as_str()), (Method::Get, "https://api.trustedrouter.com/v1/models?output_modalities=text&view=compact"));
+    assert!(!r.headers.iter().any(|(_, v)| v.contains("sk-1")), "the key stays here");
+    p.model = "anthropic/claude-opus-5.5".into();
+    let messages = [Message::user("Hi")];
+    let r = p.chat_request("sk-1", &Request { model: &p.model, system: "", tools: &[], messages: &messages });
+    assert_eq!(r.url, "https://api.trustedrouter.com/v1/chat/completions");
+    assert!(r.headers.contains(&("authorization".into(), "Bearer sk-1".into())));
+    let r = Provider::new(Kind::OpenRouter, "o").models_request("sk-1");
+    assert!(r.headers.contains(&("authorization".into(), "Bearer sk-1".into())), "the other services still get it");
+}
+
+#[test]
 fn models_and_errors_are_read_from_the_answers() {
     let p = Provider::new(Kind::Gemini, "g");
     let models = p.parse_models(br#"{"data":[{"id":"models/gemini-x"},{"id":"a-model"}]}"#).unwrap();

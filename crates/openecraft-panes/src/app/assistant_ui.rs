@@ -150,7 +150,7 @@ pub fn assistant_pane(session: &mut Session, plugins: &Plugins, a: &mut Assistan
     openecraft_ui::ui_kit::toolbar(ui, |ui| out.settings = assistant_header(a, ui));
     if a.settings.providers.is_empty() {
         openecraft_ui::ui_kit::card(ui, |ui| {
-            ui.label(tr("Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface."));
+            ui.label(tr("Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, TrustedRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface."));
             if openecraft_ui::io::has_file_system() {
                 ui.label(tr("With a Claude, ChatGPT or Gemini subscription, use its agent program on this computer instead: Claude Code, Codex or Gemini CLI."));
             }

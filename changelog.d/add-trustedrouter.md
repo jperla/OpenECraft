@@ -1,0 +1,1 @@
+- **TrustedRouter for the AI assistant:** *Settings › AI assistant* offers TrustedRouter as a service. Its models are listed as soon as it is added; requests use your own key.
